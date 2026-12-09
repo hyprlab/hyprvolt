@@ -6,6 +6,8 @@ All notable changes to Hyprvolt are documented here. The format follows
 
 ## Unreleased
 
+## [1.12.1] — 2026-12-09
+
 ### Changed
 - A new app icon: a server unit with a yellow bolt on top and a row of colored lights on its front. It is the mark on every page, the browser tab's icon and the icon a phone's home screen shows
 
