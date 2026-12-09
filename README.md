@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="hyprvolt/static/img/logo.svg" width="72" alt="Hyprvolt logo">
+  <img src="hyprvolt/static/img/icon-512.png" width="72" alt="Hyprvolt logo">
 </p>
 
 <h1 align="center">Hyprvolt</h1>

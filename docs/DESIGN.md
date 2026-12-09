@@ -41,9 +41,9 @@ Set on `:root` and per theme on `html[data-theme="light"|"dark"]`.
 
 To rebrand, change the three accent tokens in both themes (the dark theme uses
 a slightly different accent for contrast) and replace the app icon:
-`static/img/logo.svg` is the mark on every page and the favicon, and
-`favicon-32.png` and `apple-touch-icon.png` are rendered from it (the touch
-icon on a dark square, since iOS fills transparency with black).
+`static/img/icon-512.png` is the mark on every page and the favicon, and
+`apple-touch-icon.png` (180 pixels) is the same art on a dark square, since
+iOS fills transparency with black. Both are kept at the size they were drawn.
 
 ## Type
 
