@@ -10,6 +10,7 @@ All notable changes to Hyprvolt are documented here. The format follows
 - Removing a link between records answers "not found" when either record is one you may not see, as every other way to a restricted record does, instead of removing it and naming the hidden record in its Undo
 - A secret on a restricted record can't be revealed, changed or removed by someone who may not see the record
 - A list narrowed to a place no longer shows the name of a deleted or restricted record when its number is put in the address
+- A certificate check never connects to a link-local address (169.254.0.0/16, where cloud servers answer metadata requests, or fe80::/10), however the address in Check at is written or resolves. Addresses on your own network are checked as before
 
 ## [1.12.1] — 2026-12-09
 

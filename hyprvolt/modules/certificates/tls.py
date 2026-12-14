@@ -46,6 +46,34 @@ def endpoint(text: str) -> tuple[str, int]:
     return host, port
 
 
+def link_local(address: str) -> bool:
+    """169.254.0.0/16 (cloud metadata services live there) or fe80::/10."""
+    ip = ipaddress.ip_address(address.split("%", 1)[0])
+    if ip.version == 6 and ip.ipv4_mapped:
+        ip = ip.ipv4_mapped
+    return ip.is_link_local
+
+
+def _connect(host: str, port: int, timeout: float) -> socket.socket:
+    """A connection to ``host``:``port``, made only to addresses checked
+    first. LAN addresses are what checks are for; link-local ones are
+    refused, whatever name leads there."""
+    infos = socket.getaddrinfo(host, port, type=socket.SOCK_STREAM)
+    if any(link_local(info[4][0]) for info in infos):
+        raise Unreadable(f"{host} is a link-local address, which certificate checks never reach.")
+    error = None
+    for family, kind, proto, _, address in infos:
+        sock = socket.socket(family, kind, proto)
+        try:
+            sock.settimeout(timeout)
+            sock.connect(address)
+            return sock
+        except OSError as err:
+            sock.close()
+            error = err
+    raise error or OSError(f"{host} has no address")
+
+
 def fetch(host: str, port: int, timeout: float = TIMEOUT) -> x509.Certificate:
     """The certificate a server presents on ``host``:``port``."""
     ctx = ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
@@ -60,7 +88,7 @@ def fetch(host: str, port: int, timeout: float = TIMEOUT) -> x509.Certificate:
         pass
     where = f"{host}:{port}"
     try:
-        with socket.create_connection((host, port), timeout=timeout) as sock:
+        with _connect(host, port, timeout) as sock:
             with ctx.wrap_socket(sock, server_hostname=host) as tls:
                 der = tls.getpeercert(binary_form=True)
     except socket.gaierror:

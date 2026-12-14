@@ -173,3 +173,22 @@ def test_viewers_can_not_check_or_read(client, h, admin, viewer):
     assert other.post(f"/certificates/{cert['id']}/check", headers=vh).status_code == 403
     assert other.post(f"/certificates/{cert['id']}/read", json={"pem": ""}, headers=vh).status_code == 403
     assert "Check now" not in other.get(f"/e/{cert['id']}/sheet?tab=check").data.decode()
+
+
+@pytest.mark.parametrize("endpoint", ["169.254.169.254:443", "[fe80::1]:443", "[::ffff:169.254.169.254]:443"])
+def test_a_check_never_reaches_a_link_local_address(client, h, admin, endpoint, monkeypatch):
+    def no_connection(*args, **kwargs):
+        raise AssertionError("connected")
+    monkeypatch.setattr(socket.socket, "connect", no_connection)
+    cert = make(client, h, "certificate", name="metadata", **{"f.endpoint": endpoint})
+    got = client.post(f"/certificates/{cert['id']}/check", headers=h).get_json()
+    assert got["read"] is False and "link-local" in got["problem"]
+
+
+def test_a_name_that_leads_to_a_link_local_address_is_refused(monkeypatch):
+    from hyprvolt.modules.certificates import tls
+    monkeypatch.setattr(tls.socket, "getaddrinfo", lambda *a, **k: [
+        (socket.AF_INET, socket.SOCK_STREAM, 6, "", ("10.0.0.5", 443)),
+        (socket.AF_INET, socket.SOCK_STREAM, 6, "", ("169.254.169.254", 443))])
+    with pytest.raises(tls.Unreadable, match="link-local"):
+        tls.fetch("nas1.lab.home", 443)
