@@ -23,7 +23,7 @@ from sqlalchemy import func
 
 from . import __version__
 from .auth import EMAIL_RE, MIN_PASSWORD, siteverify, turnstile_config
-from .core import access, present, shell
+from .core import access, present, records, shell
 from .core.api import like
 from .core.models import Entity, Tag, entity_tags
 from .models import User, db, get_setting, int_setting, set_setting
@@ -239,7 +239,7 @@ def _render_list(module):
     context["title"] = title
     if not a["deleted"]:
         context["facets"] = _facets(module, a)
-    context["location_entity"] = db.session.get(Entity, a["location"]) if a["location"] else None
+    context["location_entity"] = records.live(a["location"]) if a["location"] else None
     # A tag in the sidebar is a list of its own, across every module; a tag
     # chosen in a module's Filter menu narrows that module, and the module
     # stays the highlighted row.

@@ -143,3 +143,16 @@ def test_the_secrets_commands(app, client, h, admin):
     import tarfile
     with tarfile.open(str(app.config["DATA_DIR"]) + "/b.tar.gz") as tar:
         assert not any("secrets.key" in n for n in tar.getnames())
+
+
+def test_a_secret_on_a_record_you_may_not_see_is_not_there(client, h, admin, viewer):
+    doc = make(client, h, "document", name="Switch runbook", access="editors")
+    sid = add(client, h, doc["id"])["secret"]["id"]
+    other, oh = viewer
+    client.post("/admin/users/2/secrets", json={"allowed": True}, headers=h)
+    assert other.get(f"/vault/entities/{doc['id']}/secrets").status_code == 404
+    refused = other.post(f"/vault/secrets/{sid}/reveal", headers=oh)
+    assert refused.status_code == 404 and "hunter2" not in refused.data.decode()
+    # Once the record is theirs to see, so is the secret.
+    client.post("/admin/users/2/role", json={"role": "editor"}, headers=h)
+    assert post(other, oh, f"/vault/secrets/{sid}/reveal")["value"] == "hunter2"

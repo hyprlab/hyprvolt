@@ -10,7 +10,7 @@ from datetime import timedelta
 from flask import Blueprint, abort, g, jsonify, render_template, request
 from flask_login import current_user
 
-from hyprvolt.core import records
+from hyprvolt.core import access, records
 from hyprvolt.core.fields import Invalid
 from hyprvolt.core.models import AuditLog, Entity
 from hyprvolt.models import User, db, int_setting, utcnow
@@ -44,7 +44,8 @@ def secrets_of(entity_id) -> list[Secret]:
 
 def _secret(secret_id, deleted_ok=False) -> Secret:
     s = db.session.get(Secret, secret_id)
-    if s is None or (s.deleted_at is not None and not deleted_ok) or s.entity.deleted_at is not None:
+    if (s is None or (s.deleted_at is not None and not deleted_ok) or s.entity.deleted_at is not None
+            or not access.can_see(s.entity)):
         abort(404, description="There is no such secret.")
     return s
 

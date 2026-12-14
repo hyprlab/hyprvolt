@@ -6,6 +6,11 @@ All notable changes to Hyprvolt are documented here. The format follows
 
 ## Unreleased
 
+### Fixed
+- Removing a link between records answers "not found" when either record is one you may not see, as every other way to a restricted record does, instead of removing it and naming the hidden record in its Undo
+- A secret on a restricted record can't be revealed, changed or removed by someone who may not see the record
+- A list narrowed to a place no longer shows the name of a deleted or restricted record when its number is put in the address
+
 ## [1.12.1] — 2026-12-09
 
 ### Changed

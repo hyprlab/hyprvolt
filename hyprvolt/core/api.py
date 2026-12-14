@@ -350,6 +350,8 @@ def relationship_create():
 @role("editor")
 def relationship_delete(rel_id):
     rel = db.get_or_404(Relationship, rel_id)
+    if not (access.can_see(rel.source) and access.can_see(rel.target)):
+        abort(404)  # the Undo snapshot would name the hidden end
     snapshot = relations.unlink(rel)
     db.session.commit()
     return jsonify(ok=True, undo={"url": "/api/relationships", "body": snapshot})

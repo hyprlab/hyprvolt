@@ -95,3 +95,25 @@ def test_only_documents_can_be_restricted(client, h, admin):
     assert "Editors only" in sheet and "Editors and admins" in sheet
     changes = client.get(f"/api/entities/{doc['id']}/history").get_json()["history"][0]["changes"]
     assert changes == [{"field": "access", "label": "Visible to", "old": "Everyone", "new": "Editors and admins"}]
+
+
+def test_a_link_to_a_hidden_record_can_not_be_removed(client, h, admin, editor):
+    server, open_doc, private, editors = setup_docs(client, h)
+    rel_id = client.get(f"/api/entities/{server['id']}/relationships").get_json()["relationships"][0]["id"]
+    other, oh = editor
+    refused = other.post(f"/api/relationships/{rel_id}/delete", headers=oh)
+    assert refused.status_code == 404 and "Private manual" not in refused.data.decode()
+    assert str(private["id"]) in str(client.get(f"/api/entities/{server['id']}/relationships").get_json())
+    assert client.post(f"/api/relationships/{rel_id}/delete", headers=h).get_json()["ok"] is True
+
+
+def test_the_location_filter_names_only_records_you_may_see(client, h, admin, viewer):
+    server, open_doc, private, editors = setup_docs(client, h)
+    other, _ = viewer
+    resp = other.get(f"/hardware?location={private['id']}")
+    assert resp.status_code == 200 and "Private manual" not in resp.data.decode()
+    room = make(client, h, "site", name="Old comms room")
+    assert "in Old comms room" in client.get(f"/hardware?location={room['id']}").data.decode()
+    client.post(f"/api/entities/{room['id']}/delete", headers=h)
+    resp = client.get(f"/hardware?location={room['id']}")
+    assert resp.status_code == 200 and "Old comms room" not in resp.data.decode()
