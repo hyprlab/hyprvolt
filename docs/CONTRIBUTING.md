@@ -140,26 +140,27 @@ handle not in `data/CONTRIBUTORS`.
 
 ## Issue replies
 
-Every reply to an issue or pull request written by an agent begins with
-`*Agentic reply:*` in italics, then a blank line, then the reply.
+The maintainer answers issues in their own words: what changed, a screenshot,
+which build it will be in. An agent only announces that a build carrying the
+change is out, once its image is pushed, with exactly one of these lines after
+`*Bot reply:*` in italics and a blank line:
 
-- A reply saying something is done is one or two sentences: what changed from
-  the user's side, and which version carries it. How it was built is in the
-  commit and the changelog.
-- No thanks, no pleasantries, no em dashes. Plain, brief, human.
-- Anything the user has to do (send a log, try something, check a setting) is
-  a numbered list, one request per item.
-- Fixed in a beta: name the beta version and say it reaches stable with the
-  next stable release. The issue closes when that stable ships.
-- Fixed in a stable: name the version and how to update. Reply once the image
-  is pushed, not before.
+- A beta: `X.Y.0-beta.K has been released with this feature.` (or `with
+  this fix.`) The issue stays open.
+- A stable: `X.Y.Z stable has been released with this feature.` (or `with
+  this fix.`), then close the issue.
 
 ```
-*Agentic reply:*
+*Bot reply:*
 
-Fixed in 1.4.0: the sign-in page now returns you to the page you asked for.
-
-Update with `docker compose pull && docker compose up -d`.
+1.4.0 stable has been released with this fix.
 ```
 
-Only a reply that asks for something or explains a decline runs longer.
+Nothing else: no description of the change, no update command, no code
+block, no thanks, no em dash. An agent writes any other reply only when the
+maintainer asks for it, and then keeps it brief, with anything the user has to
+do as a numbered list.
+
+Every comment an agent posts, on an issue or a pull request, starts with
+`*Bot reply:*` in italics and a blank line, so it never reads as the
+maintainer's own words.
