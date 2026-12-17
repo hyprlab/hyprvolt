@@ -40,7 +40,7 @@
 
   {% if has_more %}
   <div class="pager">
-    <button class="btn btn--ghost" id="load-more" data-page="{{ page_no + 1 }}">
+    <button class="btn" id="load-more" data-page="{{ page_no + 1 }}">
       <span class="btn-label">Load more</span>
       <span class="btn-busy" hidden>Loading…</span>
     </button>
@@ -72,7 +72,7 @@
       {% if current_user.can_edit %}
       <div class="empty-actions">
         {% for t in ([etype] if etype else module.types) %}
-        <button class="btn {{ 'btn--primary' if loop.first else 'btn--ghost' }}" data-new-type="{{ t.key }}">New {{ t.text() }}</button>
+        <button class="btn {{ 'btn--primary' if loop.first }}" data-new-type="{{ t.key }}">New {{ t.text() }}</button>
         {% endfor %}
       </div>
       {% endif %}

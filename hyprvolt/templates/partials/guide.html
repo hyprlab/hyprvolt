@@ -40,8 +40,8 @@
       guide can be run again at any time from the New + menu.</p>
     <div class="guide-nav">
       <div class="guide-nav-side">
-        <a class="btn btn--ghost" href="{{ url_for('main.index') }}">{{ 'Not now' if fresh else 'Back to the dashboard' }}</a>
-        {% if seed %}<button type="button" class="btn btn--ghost" data-api-post="/admin/seed-demo" data-then="go" data-go="{{ url_for('main.index') }}"
+        <a class="btn" href="{{ url_for('main.index') }}">{{ 'Not now' if fresh else 'Back to the dashboard' }}</a>
+        {% if seed %}<button type="button" class="btn" data-api-post="/admin/seed-demo" data-then="go" data-go="{{ url_for('main.index') }}"
                 data-done="The demo homelab is loaded">Load a demo homelab instead</button>{% endif %}
       </div>
       <div class="guide-nav-side guide-nav-go">
@@ -70,17 +70,17 @@
           <span class="manage-title">{{ s.step.title }}</span>
           <span class="manage-sub">{{ 'Nothing yet' if not s.count else (s.count ~ ' recorded') }}</span>
         </div>
-        <a class="btn btn--xs btn--ghost" href="{{ url(s.step.key, scope) }}">{{ 'Add some' if not s.count else 'Add more' }}</a>
+        <a class="btn btn--xs" href="{{ url(s.step.key, scope) }}">{{ 'Add some' if not s.count else 'Add more' }}</a>
       </li>
       {% endfor %}
     </ul>
     <div class="guide-nav">
       <div class="guide-nav-side">
-        <a class="btn btn--ghost" href="{{ url_for('guide.start') }}">Set up another site</a>
+        <a class="btn" href="{{ url_for('guide.start') }}">Set up another site</a>
       </div>
       <div class="guide-nav-side guide-nav-go">
-        <a class="btn {{ 'btn--ghost' if finishes else 'btn--primary' }}" href="{{ url_for('main.index') }}">Open the dashboard</a>
-        {% if diagram %}<a class="btn btn--ghost" href="{{ url_for('main.module_page', module_id='diagram', key='network') }}">See the network diagram</a>{% endif %}
+        <a class="btn {{ 'btn--primary' if not finishes }}" href="{{ url_for('main.index') }}">Open the dashboard</a>
+        {% if diagram %}<a class="btn" href="{{ url_for('main.module_page', module_id='diagram', key='network') }}">See the network diagram</a>{% endif %}
       </div>
     </div>
   {% else %}
@@ -122,7 +122,7 @@
     <p class="hint">These go in a site: choose or add the site in step 1 first.</p>{% endif %}
     <div class="guide-nav">
       <div class="guide-nav-side">
-        <a class="btn btn--ghost" href="{{ url(back, scope) if back else url_for('guide.start', site=scope.id if scope else none) }}">Back</a>
+        <a class="btn" href="{{ url(back, scope) if back else url_for('guide.start', site=scope.id if scope else none) }}">Back</a>
       </div>
       <div class="guide-nav-side guide-nav-go">
         <a class="btn btn--primary" href="{{ url(following, scope) }}" data-rows-continue>Continue</a>

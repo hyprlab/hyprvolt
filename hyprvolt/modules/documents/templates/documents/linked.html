@@ -46,7 +46,7 @@
 {# Folded behind Choose documents; every document is ticked or not, and
    Save makes the ticked ones the cross-links (data-filter-checks narrows
    the list as a name is typed). #}
-<button type="button" class="btn btn--ghost linkform-open" data-show="doclinks-{{ doc.id }}">
+<button type="button" class="btn linkform-open" data-show="doclinks-{{ doc.id }}">
   <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Choose documents</button>
 <form class="pickform" id="doclinks-{{ doc.id }}" hidden data-api="/documents/{{ doc.id }}/links" data-then="sheet" data-done="Cross-links saved">
   {% if choices %}
@@ -61,7 +61,7 @@
   <p class="hint" data-filter-none hidden>No document matches.</p>
   <p class="hint">Each one ticked shows here and on the other document as well. A document that links here in its text is listed either way.</p>
   <div class="linkform-actions">
-    <button class="btn btn--ghost" type="button" data-hide="doclinks-{{ doc.id }}">Cancel</button>
+    <button class="btn" type="button" data-hide="doclinks-{{ doc.id }}">Cancel</button>
     {% if choices %}<button class="btn btn--primary" type="submit">Save</button>{% endif %}
   </div>
   <p class="form-error" hidden></p>

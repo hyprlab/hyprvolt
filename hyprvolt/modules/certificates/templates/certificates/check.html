@@ -15,7 +15,7 @@
   {%- else %}Not checked yet. The app checks <code>{{ d.endpoint }}</code> within the hour, then once a day.{% endif %}
 </p>
 {% if current_user.can_edit %}
-<button type="button" class="btn btn--ghost" data-api-post="/certificates/{{ cert.id }}/check" data-then="sheet">Check now</button>
+<button type="button" class="btn" data-api-post="/certificates/{{ cert.id }}/check" data-then="sheet">Check now</button>
 {% endif %}
 {% else %}
 <p class="hint">Give it an address in Check at, and the app reads the certificate served there once a day and keeps these details current, renewals included.</p>

@@ -4,11 +4,11 @@
    out is behind the info button beside the title. #}
 {% from "sheet/controls.html" import tip %}
 <div class="guide-extra">
-  <button type="button" class="btn btn--ghost" data-open="cabling-modal"
+  <button type="button" class="btn" data-open="cabling-modal"
           data-api-post="{{ url_for('network.cables_suggest') }}" data-body='{{ {"site": site, "back": back, "unit": unit}|tojson }}'
           data-then="replace" data-replace="cabling-suggest">Suggest cables…</button>
   {% if unlabeled %}
-  <button type="button" class="btn btn--ghost" data-api-post="{{ url_for('network.cables_label') }}"
+  <button type="button" class="btn" data-api-post="{{ url_for('network.cables_label') }}"
           data-body='{{ {"site": site or none, "unit": unit}|tojson }}' data-then="reload">Label the unlabeled cables</button>
   {% endif %}
   <span class="hint">Have the cabling {% if part %}of {{ part }} {% endif %}worked out from the gear and places recorded so far.

@@ -36,6 +36,6 @@
 {% if current_user.can_edit and not cluster %}
 <div class="doc-actions">
   <button type="button" class="btn btn--primary" data-new-type="vm" data-new-fields='{"host": {{ host.id }}}'>New VM</button>
-  <button type="button" class="btn btn--ghost" data-new-type="lxc" data-new-fields='{"host": {{ host.id }}}'>New LXC container</button>
+  <button type="button" class="btn" data-new-type="lxc" data-new-fields='{"host": {{ host.id }}}'>New LXC container</button>
 </div>
 {% endif %}

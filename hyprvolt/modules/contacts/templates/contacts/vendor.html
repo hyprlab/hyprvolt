@@ -19,7 +19,7 @@
 {{ group("People", people, "No people recorded here.", true) }}
 {% if current_user.can_edit %}
 <div class="doc-actions">
-  <button type="button" class="btn btn--ghost" data-new-type="contract" data-new-fields='{"vendor": {{ vendor.id }}}'>New contract</button>
-  <button type="button" class="btn btn--ghost" data-new-type="person" data-new-fields='{"organization": {{ vendor.id }}}'>New person</button>
+  <button type="button" class="btn" data-new-type="contract" data-new-fields='{"vendor": {{ vendor.id }}}'>New contract</button>
+  <button type="button" class="btn" data-new-type="person" data-new-fields='{"organization": {{ vendor.id }}}'>New person</button>
 </div>
 {% endif %}

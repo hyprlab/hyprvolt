@@ -1,8 +1,9 @@
 # Design system
 
 The interface comes from Hyprfeed's "electric editorial" design: Inter
-everywhere, warm neutrals, and one accent color spent sparingly. Everything is
-in `static/css/app.css`, hand-written, in the order this page follows.
+everywhere, true neutral greys, and one accent color spent sparingly. The
+shared part is the Hyprlab UI kit (see [The UI kit](#the-ui-kit)); what is
+Hyprvolt's own is in `static/css/app.css`, hand-written.
 
 ## Principles
 
@@ -21,67 +22,55 @@ in `static/css/app.css`, hand-written, in the order this page follows.
 - **Self-contained.** Inter is embedded, icons are inline SVG, and nothing is
   loaded from a CDN. Turnstile, when enabled, is the only third-party request.
 
-## Tokens
+## The UI kit
 
-Set on `:root` and per theme on `html[data-theme="light"|"dark"]`.
+The look every Hyprlab app shares is the Hyprlab UI kit: the tokens and both
+themes, the type, the controls (buttons, fields, segmented controls, switches,
+chips and counts), the shell, sidebar and topbar, menus, dialogs and toasts,
+the settings window, and the sign-in, setup and error pages. It lives in
+`static/ui/` and `templates/ui/`, copied from Hyprapp (hyprlab/hyprapp) by
+`tools/ui-kit.py sync` there, and is never edited here: `tests/test_ui_kit.py`
+fails when a copy no longer matches `kit.json`. Its reference, with every
+token and component, is Hyprapp's `docs/DESIGN.md`, "The UI kit".
 
-| Token | Use |
-| --- | --- |
-| `--accent`, `--accent-ink`, `--accent-glow` | The brand color, text on it, and its glow. The only brand values in the file. |
-| `--bg`, `--panel`, `--surface`, `--field` | The four surface levels |
-| `--ink`, `--muted`, `--faint` | Text: primary, secondary, tertiary. Each reads at 4.5:1 or better (WCAG AA) on every surface in both themes; a new shade must too |
-| `--line`, `--line-strong` | Rules and borders |
-| `--wash` | The accent at low opacity: hover and active backgrounds |
-| `--selected`, `--hover` | The chosen row in the sidebar, settings and search, and a row under the pointer: a grey a step darker than the panel in the light theme (the accent bar alone marks the choice), the wash in the dark |
-| `--scrim` | Behind dialogs and the mobile sidebar |
-| `--danger` | Destructive actions and errors; lighter in the dark theme, so it reads at 4.5:1 there as well, alert counts included |
-| `--radius`, `--radius-sm` | 14px for cards and panels, 10px for controls |
-| `--shadow-1`, `--shadow-2` | Resting and raised |
-| `--sidebar-w`, `--topbar-h` | Shell dimensions |
+`base.html` links the kit's stylesheets first and `static/css/app.css` after
+them. Every kit rule is in the `kit` cascade layer, so a rule in `app.css`
+always wins. Hyprvolt still uses its own `app.js` and markup for the shell, so
+the kit's scripts and templates are unused here for now.
 
-To rebrand, change the three accent tokens in both themes (the dark theme uses
-a slightly different accent for contrast) and replace the app icon:
-`static/img/icon-512.png` is the mark on every page and the favicon, and
-`apple-touch-icon.png` (180 pixels) is the same art on a dark square, since
-iOS fills transparency with black. Both are kept at the size they were drawn.
+Every color is the kit's, the accent included: slate in the light theme and
+yellow in the dark. Hyprvolt adds only data colors the kit has none of: the
+code colors (`--code-*`, each at least 4.5:1 on `--field`) at the top of
+`app.css`. Its identity is its icon: `static/img/icon-512.png` is the mark on
+every page and the favicon, and `apple-touch-icon.png` (180 pixels) is the
+same art on a dark square, since iOS fills transparency with black. Both are
+kept at the size they were drawn.
 
-## Type
+## Hyprvolt's own components
 
-Inter Variable, 15px body at 1.55. Headings use heavy weights (750 to 850)
-with negative tracking (-0.02em to -0.035em). Labels are 11px, 650 to 700
-weight, uppercase, tracked +0.07em to +0.09em, in `--muted` or `--faint`.
-Long-form text uses `.prose` at 16.5px and 1.72.
-
-## Components
+The kit's components are in Hyprapp's `docs/DESIGN.md`. These are Hyprvolt's,
+in `app.css`:
 
 | Class | What it is |
 | --- | --- |
-| `.btn` + `--primary`, `--ghost`, `--danger`, `--block`, `--xs` | Buttons. One primary per view. |
-| `.iconbtn` + `--sm`, `--danger`, `.is-busy`, `[aria-pressed="true"]` | Square icon buttons; `.is-busy` spins the icon; pressed is a switch that is on (a user's access to secrets) |
-| `.field`, `.field-label`, `.check`, `.hint`, `.form-error` | Form parts |
 | `.multi` | A choice of several, a `.check` each; the values ticked kept in one hidden input (`[data-multi]`) |
 | `.suggest-pop` | Names offered under a text field as it is typed in (`[data-suggest]`), a `.menupop` of `.menuopt`s under group heads, the last keeping what was typed |
-| `.field--narrow`, `.inline-form`, `.inst-grid`, `.stack` | A short input; a field and its button on one line; the Admin settings' grid of number fields; a form whose parts stack with even gaps |
-| `.setting-label`, `.setting-label--spaced` | The small capitals heading a group in a tab, pane or card; `--spaced` puts room above one that follows content |
-| `.manage-list`, `.manage-item`, `.manage-meta`, `.manage-title`, `.manage-sub` | Rows of things with their actions: users, backups, tokens, and most module tabs (ports, installations, secrets, DNS records). The title is one line, the sub line is quieter and cut with an ellipsis. `.manage-title-input` with `.kv-input` is a title edited in place (Settings > Tags); an `a.manage-sub` is a sub line that links |
-| `.link`, `.mono`, `.avatar` | A link in running text, underlined in the accent on hover; monospaced text (keys, compose files); a user's initial in a circle |
-| `.seg`, `.seg--xs` | Segmented control over radio inputs, the chosen one in the accent; `--xs` inside a list row (a user's role) |
-| `.guide-body`, `.guide-top` (sticky, the brand always in sight), `.guide`, `.guide-next`, `.guide-tree`, `.tree`, `.tree-row`, `.tree-handle`, `.guide-rail`, `.guide-step`, `.guide-row`, `.guide-nav` | The site setup guide, on a page of its own (`guide.html`: the brand and Exit setup, no shell): its steps down the side (the one being done marked as the settings rail marks its section), a step's rows as panels of fields, and Back and Skip on the left, the step's saves on the right |
+| `.inst-grid` | The Admin settings' grid of number fields |
+| `.manage-title-input`, `a.manage-sub` | In the kit's `.manage-list` rows (users, backups, tokens, and most module tabs): a title edited in place with `.kv-input` (Settings > Tags), and a sub line that links |
+| `.mono` | Monospaced text (keys, compose files) |
+| `.seg--xs` | A smaller segmented control inside a list row (a user's role) |
+| `.guide-body`, `.guide-top` (sticky, the brand always in sight), `.guide`, `.guide-next`, `.guide-tree`, `.tree`, `.tree-row`, `.tree-handle`, `.guide-rail`, `.guide-step`, `.guide-row`, `.guide-nav` | The site setup guide, on a page of its own (`guide.html`: the brand and Exit setup, no shell): its steps down the side (the one being done marked with the kit's bar), a step's rows as panels of fields, and Back and Skip on the left, the step's saves on the right |
 | `.joined`, `.joined-to` | A value typed in parts (`[data-join]` joins them into the input that is saved): a subnet's address and its mask chosen beside it, a range's first and last address with "to" between |
 | `.speed` | A speed: its number and, beside it, Mb/s or Gb/s (`[data-speed]` keeps the megabits in the input that is saved) |
 | `.seg--choice` | A segmented control for a Field with `switch`: its two states side by side, the chosen one raised, as radios valued 0 and 1. `[data-when]` shows the fields that follow it |
 | `.guide-row-head`, `.guide-row-toggle`, `.guide-row-summary`, `.guide-row-body` | A saved guide row folded to one line (`.is-collapsed`): a chevron, its name and a summary of what it holds, written by app.js from its fields; it opens to its fields, and folds again when another row is worked in |
 | `.guide-break` | A new line in a guide row (`SetupField.newline`), hidden with the field it comes before |
-| `.switch`, `.switch-track` | An on/off switch over a checkbox, for something that takes effect at once (a module) |
-| `.theme-picker`, `.theme-chip` | Chip-style radio group |
-| `.chip`, `.chip--muted`, `.chip--warn`, `.count`, `.count--alert`, `.title-chip` | Small labels and counters. `--alert` is a count that needs attention (conflicts), `.chip--warn` a label that does (Choose, in an import's review); a `.title-chip` link clears a filter |
+| `.chip--warn` | A label that needs attention (Choose, in an import's review) |
 | `.review-list`, `.review-item`, `.review-title`, `.review-why`, `.review-controls` | Things to review before an import, each with why it was matched and its choices under it (Import from Homepage) |
 | `.guide-extra` | Above a guide step's rows: another way to fill the step (`SetupStep.extra`) |
 | `.tagchip`, `.tagdot` | A tag, the same in every module; a link where it filters. The dot marks tags in the sidebar |
-| `.shell`, `.sidebar`, `.sidebar-head/-scroll/-foot` | The layout. The head and foot stay pinned; only the middle scrolls. |
-| `.navitem`, `.sidebar-label`, `.sidelist`, `.sidelist--nested`, `.sideitem` | Sidebar rows: a module is a `.navitem`; the open module's types and filters are a nested list under it. `.is-active` makes it the grey pill (the wash in the dark theme), its text bold, with a short rounded accent bar standing just outside its left edge; the same marks the chosen row in Settings, a record's sections and the setup guide's steps. A scrolling list of them lends its rows 10px of side padding so the bar isn't clipped. |
-| `.topbar`, `.context-title`, `.topbar-actions` | The sticky, blurred bar over the content |
-| `.searchpill`, `.viewswitch`, `.menu`/`.menubtn`/`.menupop`/`.menuopt` | Topbar controls. The Filter menu (`.filterpop`) is a `.menupop` with a `.menupop-head` per kind of filter and a `.count` beside each value; the button carries a `.count` of the filters in use |
+| `.sidelist--nested` | The open module's types and filters, a nested list under its `.navitem` in the sidebar |
+| `.filterpop`, `.menupop--scroll` | The Filter menu on a list: a `.menupop` with a `.menupop-head` per kind of filter and a `.count` beside each value; the button carries a `.count` of the filters in use. `--scroll` is a long menu that scrolls |
 | `.card`, `.row`, `.kicker`, `.kicker-icon`, `.facts`, `.is-archived` | Records as cards or list rows. The row's first cell is the type's icon; `.facts` are a card's key fields; archived and deleted records step back with `.is-archived` |
 | `.card-image` | A record's featured image across the top of its card, always 16:9 so the grid doesn't move as pictures load |
 | `.dash`, `.dash-section`, `.tiles`, `.tile`, `.widgets`, `.widget`, `.widget--wide` | The dashboard: one tile per module with its count, then the cards (Coming up and the modules' widgets), `--wide` across the row |
@@ -91,7 +80,7 @@ Long-form text uses `.prose` at 16.5px and 1.72.
 | `.secret-value` | A secret's value in its row: a mask until Show, then the value as typed, lines kept, selectable in one click |
 | `.trace`, `.trace-path`, `.trace-hop`, `.trace-link` | A cable path inside a port's row, opened from a `<details>`: each port a pill, the cables and patch panels between them in small text |
 | `.empty`, `.empty--onboard`, `.pager`, `.pager-end` | Empty states and paging; `--onboard` is the first-run dashboard with the mark |
-| `.modal`, `.modal--wide`, `.modal--xwide`, `.modal-head`, `.modal-body` | Dialogs, built on `<dialog>`; `--xwide` for a review with choices side by side |
+| `.modal--xwide` | A dialog for a review with choices side by side |
 | `[data-sortable]`, `[data-sort-item]`, `.sort-handle`, `.sort-group` | A list reordered by hand: each item's grip handle drags it (mouse, pen or touch, scrolling its pane at the edges), or moves it with ↑ and ↓ while focused. A move fires `sorted` from the list, and its listener saves the order. Settings > Modules uses it for the sidebar |
 | `#confirm-modal`, `.confirm-text`, `.confirm-actions` | The one confirmation dialog, filled in from the `data-confirm` button that opened it: a question, a line saying what happens, Cancel (focused) and the action |
 | `.form-grid`, `.form-wide`, `.form-check`, `.req` | The record form: two columns, long text across both, a required mark |
@@ -101,7 +90,7 @@ Long-form text uses `.prose` at 16.5px and 1.72.
 | `.tag-pop`, `.tag-opt` | A record's tags (`input[data-tags]`): every tag in use under the field, the `.menuopt` tick beside each it has, and a new name typed offered as a `.suggest-custom` row with a plus |
 | `.md-pop` | The documents a Markdown field offers at `[[` (`textarea[data-md-links]`), a `.suggest-pop` placed under the cursor; `.prose-link` is the Link a document button beside the text being edited |
 | `.pickform` | A `.multi` of many records with a filter over it (`input[data-filter-checks]`), in columns that scroll inside the form: a document's cross-links |
-| `.settings`, `.settings-nav`, `.settings-navitem`, `.settings-head`, `.settings-pane` | The settings window, and Help (`.modal--rail`): a rail of sections beside the chosen one; on phones a list that slides into each section |
+| `.modal--rail`, `.help` | Help, and the shape it shares with the settings window: a rail of sections beside the chosen one; on phones a list that slides into each section |
 | `.modal--steps`, `.newrec-steps`, `.newrec-step`, `.newrec-search`, `.newrec-list`, `.newrec-kind`, `.newrec-foot`, `.newrec-nav` | The New record window: a rail window whose rail is numbered steps (the guide's `.guide-num`, a tick once passed), the kinds as palette rows in two columns under a search, the form's `data-step` parts one at a time, and Back, Create and Next at the foot. On phones the steps alone, counted in the header |
 | `.sheet`, `.sheet-bar`, `.sheet-bar-nav`, `.sheet-article`, `.sheet-head`, `.sheet-notes`, `.prose` | The full-height detail view: Back and Forward through the records visited, then the record's actions, and close apart from them. Wider than 900px the actions head the sections' rail and close stays at the top right on its own; narrower, they share a bar across the top, close on the right. A record's notes come first in its Overview |
 | `.sheet-nav`, `.tabs`, `.tab`, `.sheet-sections`, `.sheet-section`, `.sheet-section-title`, `.tab-panel` | The sheet's sections, all on the page one after another, each after the first under its own heading; the last is at least a screen tall so its heading can reach the top. Their links jump there with a smooth scroll, and the one being read is marked as the sheet scrolls. Wider than 900px the links are a rail down the sheet's left, like the settings rail, with the chosen one in `--selected` with an accent edge; the rail is added to the sheet's width, so the record's column stays 660px. Narrower, they are a row under the header that stays under the bar while the record scrolls, the marked one underlined in the accent and scrolled into view |
@@ -131,9 +120,7 @@ Long-form text uses `.prose` at 16.5px and 1.72.
 | `.history`, `.changes` | Who changed what: a line per change, old value struck through, new value after |
 | `.elevation`, `.rack-grid`, `.rack-u`, `.rack-slot`, `.rack-item`, `.rack-summary`, `.rack-problems` | A rack, front and rear, one grid row per unit. An empty unit is a button; overlapping items share the width, and a conflict is drawn in the danger color |
 | `.palette` and its parts | The Ctrl/Cmd+K search |
-| `.toast`, `.toast--error`, `.toast-action` | Confirmations under the topbar, with an optional action such as Undo in the accent: a dark pill in the light theme, a raised charcoal one in the dark, and a red one for an error in each |
 | `.about-hero`, `.tech-stack`, `.release-list` | The About section |
-| `.auth-card`, `.auth-mark`, `.flash`, `.wizard`, `.wiz-*`, `.error-code` | Sign-in, setup and error pages |
 | `.ptr` | Pull to refresh on touch devices |
 | `.modules-list`, `.module-icon`, `.customform` | Settings > Modules, and the add form under the hint in Settings > Custom fields and Settings > Tags |
 

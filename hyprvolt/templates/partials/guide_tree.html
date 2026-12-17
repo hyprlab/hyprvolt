@@ -34,7 +34,7 @@
     {% endif %}
     <span class="tree-actions">
       {% for k in n.accepts %}
-      <button type="button" class="btn btn--xs btn--ghost" data-tree-add="{{ k.type }}" data-tree-label="{{ k.label }}"
+      <button type="button" class="btn btn--xs" data-tree-add="{{ k.type }}" data-tree-label="{{ k.label }}"
               aria-label="Add a {{ k.label|lower }} in {{ e.name }}">+ {{ k.label }}</button>
       {% endfor %}
       {% if not n.root %}

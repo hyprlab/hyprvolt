@@ -17,7 +17,7 @@
 {% block body %}
 {% if not pdf %}
 <header class="printdoc-tools">
-  <a class="btn btn--ghost" href="/e/{{ doc.id }}" aria-label="Back to the document" title="Back to the document">
+  <a class="btn" href="/e/{{ doc.id }}" aria-label="Back to the document" title="Back to the document">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Back</a>
   {% if under %}
   <div class="seg seg--links" role="group" aria-label="What to print">
@@ -29,7 +29,7 @@
     {% for key, label in papers %}<a class="{{ 'is-active' if key == paper }}" href="{{ paper_urls[key] }}" {{ 'aria-current=true' if key == paper }}>{{ label }}</a>{% endfor %}
   </div>
   <span class="printdoc-tools-gap"></span>
-  <button type="button" class="btn btn--ghost" data-print>
+  <button type="button" class="btn" data-print>
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8.5V4h10v4.5M7 17H5a1 1 0 0 1-1-1v-6.5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1V16a1 1 0 0 1-1 1h-2"/><path d="M7 14h10v6H7Z"/></svg>Print</button>
   <a class="btn btn--primary" href="{{ pdf_url }}">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></svg>Download PDF</a>

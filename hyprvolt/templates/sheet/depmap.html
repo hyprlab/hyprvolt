@@ -5,7 +5,7 @@
 {% from "partials/diagram_node.html" import node %}
 {% from "partials/macros.html" import zoom_frame %}
 {% set tools %}{% if every %}
-    <button type="button" class="btn btn--xs btn--ghost" data-fold-set="{{ '' if folded else every|join(',') }}"
+    <button type="button" class="btn btn--xs" data-fold-set="{{ '' if folded else every|join(',') }}"
             title="{{ 'Show everything' if folded else 'Show only the records next to this one' }}">{{ 'Expand all' if folded else 'Collapse all' }}</button>
 {% endif %}{% endset %}
 {% set pinned %}

@@ -31,6 +31,6 @@
 {% if current_user.can_edit %}
 <div class="doc-actions">
   <button type="button" class="btn btn--primary" data-new-type="vlan" data-new-fields='{"network": {{ network.id }}}'>New VLAN</button>
-  <button type="button" class="btn btn--ghost" data-new-type="subnet" data-new-fields='{"network": {{ network.id }}}'>New subnet</button>
+  <button type="button" class="btn" data-new-type="subnet" data-new-fields='{"network": {{ network.id }}}'>New subnet</button>
 </div>
 {% endif %}

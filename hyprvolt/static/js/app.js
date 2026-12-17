@@ -1040,7 +1040,6 @@
     newBack.hidden = at === 0;
     newNext.hidden = last;
     newCreate.classList.toggle("btn--primary", last);
-    newCreate.classList.toggle("btn--ghost", !last);
     if (!focus) return;
     if (step.kind) { newQuery.focus(); return; }
     var first = stepFields(step)[0];
@@ -2725,7 +2724,7 @@
       mdLinkBar.className = "md-linkbar";
       mdLinkBar.innerHTML = '<input type="text" inputmode="url" placeholder="https://" aria-label="Link address" autocomplete="off" spellcheck="false">' +
         '<button type="submit" class="btn btn--xs btn--primary">Link</button>' +
-        '<button type="button" class="btn btn--xs btn--ghost" data-md-unlink>Remove</button>';
+        '<button type="button" class="btn btn--xs" data-md-unlink>Remove</button>';
       mdLinkBar.addEventListener("submit", function (e) {
         e.preventDefault();
         mdLinkApply(mdLinkBar.querySelector("input").value.trim());

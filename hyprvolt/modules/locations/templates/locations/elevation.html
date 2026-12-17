@@ -52,7 +52,7 @@
   <li class="manage-item">
     <div class="manage-meta"><span class="manage-title">{{ entity_link(v.id, v.name) }}</span><span class="manage-sub">{{ v.type_label }}</span></div>
     {% if current_user.can_edit %}
-    <button type="button" class="btn btn--xs btn--ghost" data-fill='{"entity_id": {{ v.id }}, "label": ""}' data-fill-form="mount-form-{{ rack.id }}">Place</button>
+    <button type="button" class="btn btn--xs" data-fill='{"entity_id": {{ v.id }}, "label": ""}' data-fill-form="mount-form-{{ rack.id }}">Place</button>
     {% endif %}
   </li>
   {% endfor %}

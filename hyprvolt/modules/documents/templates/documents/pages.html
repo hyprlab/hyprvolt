@@ -12,7 +12,7 @@
 </ol>
 {% endif %}
 {% if current_user.can_edit %}
-<div class="doc-actions"><button type="button" class="btn btn--ghost" data-new-type="document" data-new-fields='{"parent": {{ entity.id }}, "position": {{ (children|length + 1) * 10 }}}'>Add a page</button></div>
+<div class="doc-actions"><button type="button" class="btn" data-new-type="document" data-new-fields='{"parent": {{ entity.id }}, "position": {{ (children|length + 1) * 10 }}}'>Add a page</button></div>
 {% endif %}
 {% if before or after %}
 <nav class="doc-pager" aria-label="Pages either side">

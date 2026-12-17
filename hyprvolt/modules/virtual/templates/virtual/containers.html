@@ -26,7 +26,7 @@
 <div class="doc-actions">
   <button type="button" class="btn btn--primary" data-new-type="container" data-new-fields='{{ preset|tojson }}'>New container</button>
   {% if entity.type == 'docker_host' %}
-  <button type="button" class="btn btn--ghost" data-new-type="stack" data-new-fields='{"host": {{ entity.id }}}'>New stack</button>
+  <button type="button" class="btn" data-new-type="stack" data-new-fields='{"host": {{ entity.id }}}'>New stack</button>
   {% endif %}
 </div>
 {% endif %}

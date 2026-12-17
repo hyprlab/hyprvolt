@@ -1,8 +1,8 @@
 {# Keeping a copy of the key, and putting one back: in Settings > Secrets
    and in Settings > Backups. #}
 <div class="doc-actions">
-  {% if source != 'none' %}<a class="btn btn--ghost" href="/vault/key" download>Download the secrets key</a>{% endif %}
-  {% if source != 'environment' %}<button type="button" class="btn btn--ghost" data-fill='{}' data-fill-form="key-form">Put a key back</button>{% endif %}
+  {% if source != 'none' %}<a class="btn" href="/vault/key" download>Download the secrets key</a>{% endif %}
+  {% if source != 'environment' %}<button type="button" class="btn" data-fill='{}' data-fill-form="key-form">Put a key back</button>{% endif %}
 </div>
 {% if key_saved %}<p class="hint">Last downloaded {{ key_saved }}.</p>{% endif %}
 {% if source != 'environment' %}

@@ -32,6 +32,6 @@
 {% if current_user.can_edit %}
 <div class="doc-actions">
   <button type="button" class="btn btn--primary" data-new-type="change" data-new-link="affects:{{ entity.id }}">Record a change</button>
-  <button type="button" class="btn btn--ghost" data-new-type="maintenance" data-new-link="affects:{{ entity.id }}">Plan maintenance</button>
+  <button type="button" class="btn" data-new-type="maintenance" data-new-link="affects:{{ entity.id }}">Plan maintenance</button>
 </div>
 {% endif %}

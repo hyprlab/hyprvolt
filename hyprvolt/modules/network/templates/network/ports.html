@@ -14,7 +14,6 @@
       </div>
       <label class="switch" title="{{ 'Turn off' if recorded else 'Turn on' }}">
         <input type="checkbox" name="on" data-autosubmit{{ ' checked' if recorded }} aria-label="Record each port">
-        <span class="switch-track"></span>
       </label>
     </li>
   </ul>
@@ -59,7 +58,7 @@
       <svg viewBox="0 0 24 24"><path d="M9 7 7 9a3.5 3.5 0 0 0 5 5l.5-.5M15 17l2-2a3.5 3.5 0 0 0-5-5l-.5.5M4 4l16 16"/></svg>
     </button>
     {% elif recorded and can_cable %}
-    <button class="btn btn--xs btn--ghost" data-fill='{"port_id": {{ p.id }}}' data-fill-form="cable-form-{{ device.id }}">Cable</button>
+    <button class="btn btn--xs" data-fill='{"port_id": {{ p.id }}}' data-fill-form="cable-form-{{ device.id }}">Cable</button>
     {% endif %}
     {% if recorded %}
     <button class="iconbtn iconbtn--sm" aria-label="{{ ('Change ' ~ p.name) if p.name else 'Name this port' }}" title="{{ 'Change this port' if p.name else 'Name this port' }}"
@@ -86,8 +85,8 @@
 
 {% if current_user.can_edit %}
 <div class="doc-actions">
-  {% if recorded %}<button type="button" class="btn {{ 'btn--primary' if not items else 'btn--ghost' }}" data-fill='{}' data-fill-form="ports-form-{{ device.id }}">Add ports</button>{% endif %}
-  {% if can_cable %}<button type="button" class="btn {{ 'btn--primary' if not recorded and not items else 'btn--ghost' }}" data-fill='{}' data-fill-form="cable-form-{{ device.id }}">Connect a cable</button>{% endif %}
+  {% if recorded %}<button type="button" class="btn {{ 'btn--primary' if not items }}" data-fill='{}' data-fill-form="ports-form-{{ device.id }}">Add ports</button>{% endif %}
+  {% if can_cable %}<button type="button" class="btn {{ 'btn--primary' if not recorded and not items }}" data-fill='{}' data-fill-form="cable-form-{{ device.id }}">Connect a cable</button>{% endif %}
 </div>
 
 {% if recorded %}

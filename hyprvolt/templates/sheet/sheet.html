@@ -22,12 +22,12 @@
   {% if entity.deleted_at %}
   <div class="banner banner--danger">
     <span>Deleted {{ entity.deleted_at|ago }}. It is purged {{ purge_days }} days after it was deleted.</span>
-    {% if current_user.can_edit %}<button class="btn btn--xs btn--ghost" data-api-post="/api/entities/{{ entity.id }}/restore" data-then="reload" data-done="Restored">Restore</button>{% endif %}
+    {% if current_user.can_edit %}<button class="btn btn--xs" data-api-post="/api/entities/{{ entity.id }}/restore" data-then="reload" data-done="Restored">Restore</button>{% endif %}
   </div>
   {% elif entity.archived %}
   <div class="banner">
     <span>Archived. It is left out of lists and search, with its links and history kept.</span>
-    {% if current_user.can_edit %}<button class="btn btn--xs btn--ghost" data-sheet-action="archive">Unarchive</button>{% endif %}
+    {% if current_user.can_edit %}<button class="btn btn--xs" data-sheet-action="archive">Unarchive</button>{% endif %}
   </div>
   {% endif %}
   <p class="kicker" data-live="kicker"><span class="kicker-icon">{{ type_icon(icon) }}</span>{{ etype.label if etype else entity.type }} · {{ status }}</p>

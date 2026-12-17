@@ -27,8 +27,8 @@
 {% if logo %}
 <form class="doc-actions tag-logo-actions" data-api="/labels/logo" data-then="reload" data-done="Logo replaced" enctype="multipart/form-data">
   <input type="file" name="file" id="labels-logo" accept="{{ types }}" data-autosubmit>
-  <label class="btn btn--ghost" for="labels-logo">Replace</label>
-  <button type="button" class="btn btn--ghost" data-api-post="/labels/logo/remove" data-then="reload" data-done="Logo removed"
+  <label class="btn" for="labels-logo">Replace</label>
+  <button type="button" class="btn" data-api-post="/labels/logo/remove" data-then="reload" data-done="Logo removed"
           data-confirm="Remove the logo?" data-confirm-text="Asset tags print without it until another is added." data-confirm-go="Remove">Remove</button>
   <p class="form-error" hidden></p>
 </form>
