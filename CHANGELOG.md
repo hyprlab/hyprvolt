@@ -6,6 +6,8 @@ All notable changes to Hyprvolt are documented here. The format follows
 
 ## Unreleased
 
+## [1.13.0] — 2026-12-17
+
 ### Changed
 - Hyprvolt takes its look from the Hyprlab UI kit, shared with the other Hyprlab apps: true neutral greys in place of warm ones, a slate accent in the light theme (yellow stays in the dark), field labels in sentence case, 38px fields with 14px text, segmented controls with the chosen option raised in grey, a neutral fill under the chosen row, the account in a card at the foot of the sidebar, and a sign-in page without a card around it. Printed documents and their PDFs are unchanged
 
