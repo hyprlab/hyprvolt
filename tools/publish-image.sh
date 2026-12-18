@@ -6,8 +6,9 @@
 #
 # A beta never moves :latest or :X.Y, so anyone on the default compose file
 # stays on stable. Builds from the tag, not the working tree, so what is pushed is
-# exactly what was released. linux/amd64 only by default: the host's buildx has
-# no arm64 builder. Set PLATFORMS=linux/amd64,linux/arm64 once it does.
+# exactly what was released. linux/amd64 only, built on this machine. arm64 is
+# never built or emulated here (no linux/arm64 in PLATFORMS): an image that
+# needs it gets a workflow on GitHub's ARM runners, as Tiles has.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
