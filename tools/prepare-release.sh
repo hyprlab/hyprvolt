@@ -20,13 +20,22 @@ INIT=$(ls */__init__.py | grep -vE '^(tests|tools)/' | head -1)
 [ -z "$(git status --porcelain --untracked-files=no)" ] || { echo "The working tree has uncommitted changes." >&2; exit 1; }
 [ "$(git config core.hooksPath)" = "tools/git-hooks" ] || { echo "Run: git config core.hooksPath tools/git-hooks" >&2; exit 1; }
 
+# What SemVer calls for. When no commit calls for a release, a version named
+# with FORCE_VERSION=1 still goes through: the maintainer's call, made on purpose.
+suggest() {
+    tools/next-version.sh "$@" && return
+    local code=$?
+    [ -n "$WANT" ] && [ "${FORCE_VERSION:-0}" = 1 ] && return 0
+    exit $code
+}
+
 branch=$(git symbolic-ref --short HEAD)
 case "$CHANNEL" in
     beta)   [ "$branch" = main ] || { echo "Prepare a beta from main (you are on $branch)." >&2; exit 1; }
-            SUGGESTED=$(tools/next-version.sh beta)
+            SUGGESTED=$(suggest beta)
             FORM='^[0-9]+\.[0-9]+\.[0-9]+-beta\.[1-9][0-9]*$'; SHAPE="X.Y.Z-beta.K" ;;
     stable) [[ "$branch" = main || "$branch" == stable-* ]] || { echo "A stable ships from main or stable-X.Y." >&2; exit 1; }
-            SUGGESTED=$(tools/next-version.sh stable)
+            SUGGESTED=$(suggest stable)
             FORM='^[0-9]+\.[0-9]+\.[0-9]+$'; SHAPE="X.Y.Z" ;;
     *) echo "usage: tools/prepare-release.sh beta|stable [VERSION]" >&2; exit 1 ;;
 esac
