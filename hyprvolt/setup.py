@@ -6,6 +6,8 @@ settings in one POST, signs the admin in, and hands over to the site setup
 guide (core/guide.py), which walks the first site through. There is no seeded
 account and no default password.
 """
+import threading
+
 from flask import Blueprint, jsonify, redirect, render_template, request, url_for
 from flask_login import login_user
 
@@ -18,6 +20,8 @@ bp = Blueprint("setup", __name__)
 # Once a user exists the answer can never go back to True, so cache it for the
 # life of the process and skip the query on every request.
 _completed = {"done": False}
+# Held while the admin is created, so only one request can finish the setup.
+_creating = threading.Lock()
 
 
 def needs_setup() -> bool:
@@ -62,12 +66,18 @@ def submit():
                  name=(data.get("name") or "").strip()[:120] or None,
                  theme=data.get("theme") if data.get("theme") in ("light", "dark", "system") else "dark")
     admin.set_password(password)
-    db.session.add(admin)
-    db.session.commit()
+    # The check at the top is stale by now: other requests ran while this one
+    # sent its body, which a client can delay for as long as it likes.
+    with _creating:
+        db.session.rollback()  # look again, not at what that check saw
+        if not needs_setup():
+            return jsonify(error="This instance is already set up."), 409
+        db.session.add(admin)
+        db.session.commit()
+        _completed["done"] = True
 
     set_setting("registration_open", "1" if data.get("registration_open") else "0")
     set_setting("worker_minutes", str(worker))
 
-    _completed["done"] = True
     login_user(admin, remember=True)
     return jsonify(ok=True)
