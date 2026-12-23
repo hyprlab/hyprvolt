@@ -6,6 +6,8 @@ All notable changes to Hyprvolt are documented here. The format follows
 
 ## Unreleased
 
+## [1.13.2] — 2026-12-23
+
 ### Fixed
 - When two people finish the setup of a new instance at the same time, the second is told it is already set up instead of getting a server error
 
