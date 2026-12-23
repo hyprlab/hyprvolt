@@ -36,7 +36,7 @@ Everything is optional. Put values in a `.env` file next to
 | `IMAGE_TAG` | `latest` | The image to run: `latest` for stable, `beta`, or a version to pin |
 | `APP_NAME` | `Hyprvolt` | What the app calls itself |
 | `APP_TAGLINE` | `IT documentation for on-premise infrastructure.` | The line under the name on the sign-in page and in About |
-| `SECRET_KEY` | generated | Signs sessions. If unset, one is generated and kept in the volume |
+| `SECRET_KEY` | generated | Signs sessions. If unset, one is generated and kept in the volume. The sign-in cookies are named after it so that other apps at the same address don't sign this one out |
 | `SECRETS_KEY` | made in the volume | Encrypts the secrets vault; see [Secrets](#secrets) |
 | `BACKUP_DIR` | `/data/backups` | Where Settings > Backups keeps backups; point it at another disk |
 | `SESSION_COOKIE_SECURE` | `0` | Set to `1` when the app is served over HTTPS |

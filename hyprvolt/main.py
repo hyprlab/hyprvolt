@@ -434,7 +434,7 @@ def change_password():
     # Every other session of this account ends with the old password; this
     # one carries on under the new one.
     csrf = session.get("_csrf")
-    login_user(user, remember=bool(request.cookies.get("remember_token")))
+    login_user(user, remember=bool(request.cookies.get(current_app.config["REMEMBER_COOKIE_NAME"])))
     if csrf:
         session["_csrf"] = csrf
     return jsonify(ok=True)
