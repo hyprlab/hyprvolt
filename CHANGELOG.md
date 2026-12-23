@@ -6,6 +6,8 @@ All notable changes to Hyprvolt are documented here. The format follows
 
 ## Unreleased
 
+## [1.13.3] — 2026-12-23
+
 ### Fixed
 - Hyprvolt and another app at the same address on a different port no longer sign each other out. Everyone signs in once more after this update
 
