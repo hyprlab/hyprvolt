@@ -6,6 +6,9 @@ All notable changes to Hyprvolt are documented here. The format follows
 
 ## Unreleased
 
+### Changed
+- A redrawn app icon: the yellow bolt is now a glowing recess in the top of the server unit instead of standing on it. It is the mark on every page, the browser tab's icon and the icon a phone's home screen shows
+
 ## [1.13.3] — 2026-12-23
 
 ### Fixed
