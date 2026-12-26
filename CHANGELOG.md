@@ -16,6 +16,9 @@ which [imports Hyprvolt backups](https://github.com/hyprlab/punchdown/blob/main/
 ### Changed
 - A redrawn app icon: the yellow bolt is now a glowing recess in the top of the server unit instead of standing on it. It is the mark on every page, the browser tab's icon and the icon a phone's home screen shows
 
+### Security
+- Flask, requests, Markdown, pypdf and Pillow are updated for their published security fixes. Pillow reads the pictures you upload and pypdf the PDFs
+
 ## [1.13.3] — 2026-12-23
 
 ### Fixed
