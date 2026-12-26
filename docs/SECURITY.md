@@ -2,6 +2,11 @@
 
 ## Reporting a problem
 
+Hyprvolt is no longer developed and gets no more security fixes. Move to
+[Punchdown](https://github.com/hyprlab/punchdown), its successor
+([how to](DOCUMENTATION.md#moving-to-punchdown)). While Hyprvolt was
+maintained, this is how problems were handled:
+
 Report security problems privately, through GitHub's
 [private vulnerability reporting](https://github.com/hyprlab/hyprvolt/security/advisories/new)
 (Security, then "Report a vulnerability"), or by email to

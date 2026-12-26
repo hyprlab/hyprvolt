@@ -108,20 +108,17 @@ development tool. The maintainer decides what gets built, reviews the results,
 tests every release and signs off on everything that ships. The app itself
 contains no AI and makes no requests to AI services.
 
-Bug reports and pull requests are welcome whether or not AI tools were
-involved, and everything merged is reviewed by a person.
-
 ## Contributing
 
-Hyprvolt is maintained by Hyprlab with the help of the open source community.
-Bug reports, feature requests, design feedback, new modules and code are all
-welcome, and a clear bug report is often as useful as a patch.
-**[How to contribute →](docs/CONTRIBUTING.md)**
+Hyprvolt is no longer developed and this repository is archived: it takes no
+issues or pull requests. Bug reports, ideas and code are welcome at
+[Punchdown](https://github.com/hyprlab/punchdown). The license lets anyone fork
+Hyprvolt and carry it on.
 
 ## Contact & support
 
 - Website: [hyprlab.co](https://hyprlab.co)
-- Issues: [github.com/hyprlab/hyprvolt/issues](https://github.com/hyprlab/hyprvolt/issues)
+- Issues: [Punchdown's issues](https://github.com/hyprlab/punchdown/issues)
 - Email: [hyprlab@proton.me](mailto:hyprlab@proton.me)
 - Security issues: see [SECURITY.md](docs/SECURITY.md)
 - [Buy me a coffee](https://buymeacoffee.com/hyprlab)

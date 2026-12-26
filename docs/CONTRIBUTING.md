@@ -1,5 +1,10 @@
 # Contributing
 
+Hyprvolt is no longer developed and its repository is archived, so it takes no
+issues or pull requests. [Punchdown](https://github.com/hyprlab/punchdown), its
+successor, does. What follows is how Hyprvolt was worked on, for anyone who
+forks it.
+
 The conventions anyone editing this repository follows, human or AI. Bug
 reports, ideas and pull requests are all welcome, and a clear bug report is
 often as useful as a patch.
