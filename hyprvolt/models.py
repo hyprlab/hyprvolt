@@ -38,6 +38,8 @@ class User(UserMixin, db.Model):
     # A record's sections all on one page, followed as it scrolls; off, one
     # section at a time.
     record_scroll = db.Column(db.Boolean, default=True, nullable=False)
+    # An admin has put away the notice that this is the last version.
+    successor_seen = db.Column(db.Boolean, default=False, nullable=False)
     # Secrets are their own permission for viewers and editors, granted per
     # account by an admin. Admins have it always: they can do everything.
     can_see_secrets = db.Column(db.Boolean, default=False, nullable=False)

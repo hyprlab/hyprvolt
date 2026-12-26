@@ -415,6 +415,8 @@ def settings():
         current_user.infinite_scroll = bool(data["infinite_scroll"])
     if "record_scroll" in data:
         current_user.record_scroll = bool(data["record_scroll"])
+    if "successor_seen" in data:
+        current_user.successor_seen = bool(data["successor_seen"])
     db.session.commit()
     return jsonify(ok=True)
 

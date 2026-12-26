@@ -457,7 +457,7 @@ html[data-theme="dark"] .about-hero-bg { opacity: .2; filter: saturate(.55); }
 .about-tagline { font-size: 12.5px; line-height: 1.5; color: var(--muted); margin-top: 8px; }
 .about-credit, .about-license { font-size: 12px; color: var(--muted); }
 .about-credit { margin-top: 10px; }
-.about-credit a, .about-license a {
+.about-credit a, .about-license a, .banner--page p a {
   font-weight: 600; color: var(--ink);
   text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 2px;
 }
@@ -835,6 +835,10 @@ input[type=checkbox].kv-input { flex: none; margin: 6px 0; width: 15px; height: 
 }
 .banner--stack { flex-direction: column; align-items: stretch; }
 .banner--stack p { margin: 0; }
+/* Over a page instead of a sheet: in line with what is under it. */
+.banner--page { flex-wrap: wrap; margin: clamp(18px, 3vw, 34px) clamp(16px, 3.5vw, 36px) 0; }
+.banner--page p { flex: 1 1 320px; margin: 0; }
+.banner--page .doc-actions { margin: 0; }
 .banner--danger { background: rgb(220 70 60 / .08); border-color: rgb(220 70 60 / .25); color: var(--ink); }
 
 /* A record's pictures at the top of its Overview: the featured image in a box of
@@ -1572,7 +1576,7 @@ html { overscroll-behavior-y: contain; }  /* keep the browser's own pull-to-refr
 .tag-logo-actions input:focus-visible + label { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 @media print {
-  .sidebar, .topbar, .scrim, .labels-tools, .toast, dialog { display: none !important; }
+  .sidebar, .topbar, .scrim, .banner--page, .labels-tools, .toast, dialog { display: none !important; }
   .shell { display: block; }
   body, .module-page { background: #fff; padding: 0; margin: 0; }
   .labels { overflow: visible; }

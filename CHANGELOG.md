@@ -6,6 +6,13 @@ All notable changes to Hyprvolt are documented here. The format follows
 
 ## Unreleased
 
+This is the last version of Hyprvolt. It gets no more updates or security
+fixes. Its successor is [Punchdown](https://github.com/hyprlab/punchdown),
+which [imports Hyprvolt backups](https://github.com/hyprlab/punchdown/blob/main/docs/DOCUMENTATION.md#importing-from-hyprvolt).
+
+### Added
+- Admins see a notice that this is the last version, with a link to how to move to Punchdown, until they dismiss it. Settings > About links to Punchdown for everyone
+
 ### Changed
 - A redrawn app icon: the yellow bolt is now a glowing recess in the top of the server unit instead of standing on it. It is the mark on every page, the browser tab's icon and the icon a phone's home screen shows
 

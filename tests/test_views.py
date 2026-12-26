@@ -181,6 +181,18 @@ def test_an_account_can_see_one_section_at_a_time(client, h, admin):
     assert client.get(f"/e/{g['id']}/sheet").data.decode().count('data-panel="') == 7
 
 
+def test_admins_are_told_this_is_the_last_version_until_they_dismiss_it(client, h, admin, viewer):
+    notice, link = "This is the last version of Hyprvolt", "https://github.com/hyprlab/punchdown"
+    for url in ("/", "/example"):
+        assert notice in client.get(url).get_data(as_text=True)
+    other, _ = viewer
+    seen = other.get("/").get_data(as_text=True)
+    assert "banner--page" not in seen and link in seen           # About names Punchdown for everyone
+    assert client.post("/settings", json={"successor_seen": True}, headers=h).status_code == 200
+    page = client.get("/").get_data(as_text=True)
+    assert "banner--page" not in page and link in page
+
+
 def test_help_explains_links_and_cables_from_the_registry(client, h, admin):
     page = client.get("/").data.decode()
     assert 'id="help-modal"' in page and 'data-open="help-modal"' in page

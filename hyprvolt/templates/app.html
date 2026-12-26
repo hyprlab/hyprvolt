@@ -181,6 +181,7 @@
       </div>
     </header>
 
+    {% if current_user.is_admin and not current_user.successor_seen %}{% include "partials/successor.html" %}{% endif %}
     {% if page == 'dashboard' %}
     {% include "partials/dashboard.html" %}
     {% elif page == 'module' %}
@@ -716,6 +717,8 @@
           <div class="about-name">{{ app_name }}</div>
           <div class="about-version">Version {{ app_version }}</div>
           <p class="about-tagline">{{ app_tagline }}</p>
+          <p class="about-credit">The last version. Its successor is
+            <a href="https://github.com/hyprlab/punchdown" target="_blank" rel="noopener">Punchdown</a></p>
           <p class="about-credit">Built by
             <a class="hyprlab-credit" href="https://hyprlab.co" target="_blank" rel="noopener">
               <img src="{{ static_url('img/icon_hyprlab.png') }}" alt="">Hyprlab</a></p>

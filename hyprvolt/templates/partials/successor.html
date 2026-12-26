@@ -1,0 +1,11 @@
+{# The last version says so to admins, who are the ones who can move the
+   library, until each puts it away. The links go to Punchdown's repository:
+   this one will not always be there to read. #}
+<div class="banner banner--page" data-row role="note">
+  <p><strong>This is the last version of Hyprvolt.</strong> It gets no more updates or security fixes.
+    <a href="https://github.com/hyprlab/punchdown" target="_blank" rel="noopener">Punchdown</a> is its successor and imports Hyprvolt backups.</p>
+  <div class="doc-actions">
+    <a class="btn btn--primary" href="https://github.com/hyprlab/punchdown/blob/main/docs/DOCUMENTATION.md#importing-from-hyprvolt" target="_blank" rel="noopener">How to move</a>
+    <button type="button" class="btn" data-api-post="/settings" data-body='{"successor_seen": true}' data-then="remove" data-done="Settings > About still links to Punchdown">Dismiss</button>
+  </div>
+</div>

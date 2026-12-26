@@ -323,6 +323,8 @@ def _migrate(app: Flask) -> None:
     core.add_column("users", "record_scroll", "BOOLEAN NOT NULL DEFAULT 1")
     # Tags an admin adds in Settings > Tags before any record has them.
     core.add_column("tags", "kept", "BOOLEAN NOT NULL DEFAULT 0")
+    # The notice that this is the last version, put away per admin.
+    core.add_column("users", "successor_seen", "BOOLEAN NOT NULL DEFAULT 0")
 
 
 def _start_worker(app: Flask) -> None:
