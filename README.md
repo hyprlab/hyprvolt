@@ -20,6 +20,12 @@
 
 ---
 
+> [!IMPORTANT]
+> **Hyprvolt has a successor: [Punchdown](https://github.com/hyprlab/punchdown).**
+> Use Punchdown for a new install. If you already run Hyprvolt, Punchdown
+> imports its backups: records, documents, attached files, tags and passwords.
+> **[How to move to Punchdown →](docs/DOCUMENTATION.md#moving-to-punchdown)**
+
 Hyprvolt documents what an on-premise business, organization or homelab
 runs: where each box is, what sits in which rack unit, when its warranty
 ends, which IP is free on which VLAN, how things depend on each other, and

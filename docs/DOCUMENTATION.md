@@ -952,6 +952,55 @@ From the server, `flask backup PATH` writes the same archive (`.db` for the
 database alone) and `flask restore PATH` restores one, for scripts or for
 when the app can't be reached.
 
+## Moving to Punchdown
+
+[Punchdown](https://github.com/hyprlab/punchdown) is the successor to
+Hyprvolt and imports a Hyprvolt library. The import only reads a copy of your
+data, so Hyprvolt keeps working and both can run side by side: Punchdown uses
+port 8114.
+
+1. In Hyprvolt, open Settings > Backups, choose **Make a backup now** and
+   download the `.tar.gz` file.
+2. If you keep passwords in Hyprvolt, open Settings > Secrets and choose
+   **Download the secrets key**. If the key comes from `SECRETS_KEY`, use that
+   value. The key opens every password in the backup, so keep the two files
+   apart and delete the copies when you are done.
+3. Install Punchdown in a folder of its own:
+
+   ```sh
+   mkdir punchdown && cd punchdown
+   curl -O https://raw.githubusercontent.com/hyprlab/punchdown/main/docker-compose.yml
+   docker compose up -d
+   ```
+
+4. Open `http://<host>:8114` and create the admin account.
+5. In Punchdown, open Settings > Import. Under **From Hyprvolt**, choose the
+   backup and paste the text of the key file into the secrets key field.
+6. Choose **Check the file** to see what would be brought and what would be
+   left out. Nothing is saved yet. Then choose **Import**.
+7. Look through the library, passwords and attached files included, before you
+   stop Hyprvolt. Keep the backup and the key until you are sure.
+
+Importing the same library again adds only what is new, so you can try it
+first and import a newer backup later.
+
+Some things change on the way:
+
+- Punchdown has hardware, software and documents. Racks, rooms and sites
+  become a location on what is in them, and people, vendors, contracts and
+  maintenance become documents with a tag.
+- Punchdown has no rack elevations, no network diagram and no view of what
+  breaks if a device goes down. Rack positions, cables and links between
+  records come over as text on the records they belong to.
+- Accounts and the history of each record are not brought over. Create the
+  accounts again in Punchdown.
+- Everyone who signs in to Punchdown can read the whole library. Restricted
+  records are left out unless you tick the box that brings them.
+- Punchdown is licensed under the AGPL-3.0-or-later, not the MIT License.
+
+Punchdown's documentation has
+[the details of the import](https://github.com/hyprlab/punchdown/blob/main/docs/DOCUMENTATION.md#importing-from-hyprvolt).
+
 ## Commands
 
 Run inside the container:
