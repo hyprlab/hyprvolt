@@ -955,7 +955,8 @@ when the app can't be reached.
 ## Moving to Punchdown
 
 [Punchdown](https://github.com/hyprlab/punchdown) is the successor to
-Hyprvolt and imports a Hyprvolt library. The import only reads a copy of your
+Hyprvolt, which is no longer developed and gets no more fixes. It imports a
+Hyprvolt library. The import only reads a copy of your
 data, so Hyprvolt keeps working and both can run side by side: Punchdown uses
 port 8114.
 

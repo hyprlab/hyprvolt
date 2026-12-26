@@ -22,7 +22,8 @@
 
 > [!IMPORTANT]
 > **Hyprvolt has a successor: [Punchdown](https://github.com/hyprlab/punchdown).**
-> Use Punchdown for a new install. If you already run Hyprvolt, Punchdown
+> Hyprvolt is no longer developed and gets no more fixes, security fixes
+> included. Use Punchdown for a new install. If you already run Hyprvolt, Punchdown
 > imports its backups: records, documents, attached files, tags and passwords.
 > **[How to move to Punchdown →](docs/DOCUMENTATION.md#moving-to-punchdown)**
 
