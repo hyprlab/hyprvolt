@@ -6,6 +6,8 @@ All notable changes to Hyprvolt are documented here. The format follows
 
 ## Unreleased
 
+## [1.14.0] — 2026-12-26
+
 This is the last version of Hyprvolt. It gets no more updates or security
 fixes. Its successor is [Punchdown](https://github.com/hyprlab/punchdown),
 which [imports Hyprvolt backups](https://github.com/hyprlab/punchdown/blob/main/docs/DOCUMENTATION.md#importing-from-hyprvolt).
